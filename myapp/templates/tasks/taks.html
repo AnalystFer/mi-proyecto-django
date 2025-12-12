@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {% extends 'layouts/base.html' %}
+    {% block content %}
+    <h1>Mis tareas</h1>
+    {% for taks in taks %}
+<div>
+    <h1>{{taks.title}}</h1>
+    <!-- Condicional que evalúa el estado de la tarea -->
+    {% if taks.done == False %}
+    <p>Status: Pending ⏰​ </p>
+    {% else %}
+    <p>Status: Done 👍​ </p>
+    {% endif %}
+    <p>{{taks.description}}</p>
+    <p>Project: {{taks.project.name}}</p>
+    <button>
+        Delete Task ❌
+    </button>
+    <button>
+        Done Task ✅
+    </button>
+</div>
+    {% endfor %}
+    {% endblock content %}
+</body>
+</html>
